@@ -27,9 +27,7 @@ const summaryText = computed(() => {
 </script>
 
 <template>
-    <div class="flex flex-row  items-center content-start">
+    <div class="flex flex-row items-center content-start">
         {{ summaryText }}
-
-
     </div>
 </template>

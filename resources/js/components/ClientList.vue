@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import axios from "axios";
 import { ref, onMounted } from 'vue';
-import { Car } from "@/model/Car";
 import { Client } from '../model/Client';
 import ClientWithCars from './ClientWithCars.vue';
+import { Car } from "@/model/Car";
 
 const clients = ref<Client[]>([]);
 
@@ -41,13 +41,6 @@ const onSelectClient = (clientId: number) => {
 
     })
     .catch(error => console.log("Naaa!", error))
-
-    // clients.value.forEach(function (c) {
-    //     if(c.getId() == clientId) {
-    //         c.toggle();
-    //         c.setCars(tmpArray)
-    //     }
-    // })
 }
 
 onMounted(() => fetchClients())

@@ -17,7 +17,7 @@ body {
   font-family: "zen";
 }
 h1 {
-  @apply text-2xl font-bold text-sky-500;
+  @apply text-4xl font-bold text-lime-700;
 }
 h2 {
   @apply text-xl font-bold my-4;
@@ -49,7 +49,7 @@ form {
   @apply max-w-screen-sm;
 }
 input, select, textarea {
-  @apply block w-full mt-2 mb-4 p-2; border: 1px,solid,seagreen;
+  @apply block w-full mt-2 mb-4 p-2; border: 1px,solid,#4CAF50;
 }
 
 /* custom classes */
@@ -63,7 +63,7 @@ input, select, textarea {
   @apply border-l-4 border-l-red-500;
 }
 .btn {
-  @apply rounded px-3 py-2 bg-gray-200 hover:bg-red-500 hover:text-white;
+  @apply rounded px-3 py-2 bg-green-500 disabled:bg-gray-300;
 
 }
 
@@ -73,7 +73,11 @@ input, select, textarea {
 }
 
 table.nested {
-    border: 2px solid green;
+    border: 2px solid #4CAF50;
+}
+
+td {
+    text-align: center;
 }
 
 

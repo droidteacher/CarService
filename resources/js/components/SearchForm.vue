@@ -24,11 +24,6 @@ const validate = () => {
     const documentIdShort = noUserName && !noDocumentId && values['documentId'].length < 3
     const documentIdRegexp = !documentIdShort && /[_%$+:.!]/.test(values['documentId'])
 
-    // console.log("-------------------")
-    // console.log("noUserName: ", noUserName)
-    // console.log("noDocumentId: ", noDocumentId)
-    // console.log("noInput: ", noInput)
-
     if (noInput) {
         errorMessage.value = "Missing search criteria";
     } else if (bothFilled) {
@@ -79,16 +74,16 @@ const search = () => {
 </script>
 
 <template>
-    <div class="flex flex-row  items-center content-around">
+    <div class="flex flex-row items-center content-around">
 
         <label class="w-48" for="userInput1">User name:</label>
         <input class="mx-4" id="userInput1" v-model="userName" v-bind="userNameAttrs" type="text" v-on:keyup="validate()" />
         <label class="w-64" for="userInput2">Document ID:</label>
         <input class="mx-4" id="userInput2" v-model="documentId" v-bind="documentIdAttrs" type="text" v-on:keyup="validate()" />
-        <button class="btn mx-4" v-if="errorMessage.length == 0" @click="search()">Search</button>
+        <button class="btn mx-4" :enabled="errorMessage.length == 0" @click="search()">Search</button>
     </div>
     <div>
-        <p>{{ errorMessage }}</p>
+        <p class="searchformerror font-semibold">{{ errorMessage }}</p>
     </div>
 
     <SummaryRow
@@ -107,7 +102,7 @@ label {
 
 }
 
-p {
+.searchformerror {
     color: red;
     font-size: medium;
 }
