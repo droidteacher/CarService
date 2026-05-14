@@ -1,0 +1,26 @@
+version: '3.9'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: laravel_app
+
+    working_dir: /var/www
+
+    ports:
+      - "8000:8000"
+      - "5173:5173"
+
+    volumes:
+      - ./:/var/www
+
+    command: >
+      sh -c "
+        composer install &&
+        npm install &&
+        php artisan migrate &&
+        php artisan serve --host=0.0.0.0 --port=8000
+      "
