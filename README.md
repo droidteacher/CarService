@@ -14,6 +14,10 @@ Laravel - Vue webalkalmazás.
 
 __FONTOS:__ lokális futtatás előtt a `.env` fájlban a _DB_DATABASE_ property-t ki kell cserélni.
 
+    DB_CONNECTION=sqlite
+    DB_DATABASE=/var/www/database/database.sqlite
+    # DB_DATABASE=./database/carservice.sqlite
+
 ## Használt verziók
 
 * PHP: 8.5.5
